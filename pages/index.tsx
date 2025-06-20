@@ -4,8 +4,8 @@ import { detectIncognito } from "detectincognitojs";
 
 import elearningButton from '../public/KnopE-learningRood.svg';
 import lesstressIcon from '../public/Lesstress_icon.png';
-import measurementsButton from '../public/KnopMeasurementsGroen.svg';
-import practicalInfoButton from '../public/KnopPracticalInfoBlauw.png';
+import measurementsButton from '../public/KnopMetingGroen.png';
+import practicalInfoButton from '../public/KnopPraktischeInfoBlauw.svg';
 import Image from 'next/image';
 
 function getPlatformSpecificUrl(platform: 'ios' | 'android', type: 'measurements' | 'elearning') {
@@ -70,25 +70,25 @@ const InstallPWAButton = () => {
 
   const handleInstallClick = () => {
     if (isIncognito) {
-      alert(`Please use regular browsing mode in ${browserName} to install this app.`);
+      alert(`Gebruik de normale browsermodus in ${browserName} om deze app te installeren.`);
       return;
     }
 
     if (isInstalled) {
-      alert("This app is already installed on your device.");
+      alert("Deze app is al geïnstalleerd op je apparaat.");
       return;
     }
 
     if (isIOS) {
-      alert('On iOS, tap the share icon (box with arrow) at the bottom of your browser, then select "Add to Home Screen" to install this app.');
+      alert('Op iOS, tik op het deel-icoon (box met pijl) onderaan je browser en selecteer "Zet op beginscherm" om deze app te installeren.');
       return;
     }
 
     if (browserName.toLowerCase().includes('firefox')) {
       if (isMobile) {
-        alert('On Firefox Mobile, tap the three dots menu (⋮) at the top right and select "Install" to add this app to your home screen.');
+        alert('Op Firefox Mobile, tik op de drie puntjes (⋮) rechtsboven en selecteer "Installeren" om deze app aan je beginscherm toe te voegen.');
       } else {
-        alert('On Firefox Desktop, click the "+" icon in the address bar to install this app.');
+        alert('Op Firefox Desktop, klik op het "+" icoon in de adresbalk om deze app te installeren.');
       }
       return;
     }
@@ -97,18 +97,18 @@ const InstallPWAButton = () => {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then((choiceResult: any) => {
         if (choiceResult.outcome === "accepted") {
-          console.log("User accepted the PWA installation");
+          console.log("Gebruiker heeft de PWA-installatie geaccepteerd");
         } else {
-          console.log("User dismissed the PWA installation");
+          console.log("Gebruiker heeft de PWA-installatie geweigerd");
         }
         setDeferredPrompt(null);
       });
     } else {
       if (window.matchMedia('(display-mode: standalone)').matches) {
-        alert("This app is already installed on your device.");
+        alert("Deze app is al geïnstalleerd op je apparaat.");
       } else {
-        console.log('PWA installation prompt not available');
-        alert(`To install, please use a supported browser like Chrome or Edge in regular mode.`);
+        console.log('PWA-installatieprompt niet beschikbaar');
+        alert(`Om te installeren, gebruik een ondersteunde browser zoals Chrome of Edge in normale modus.`);
       }
     }
   };
@@ -118,7 +118,7 @@ const InstallPWAButton = () => {
       onClick={handleInstallClick}
       className="mt-4 px-4 py-2 bg-zinc-800 dark:bg-zinc-200 text-zinc-100 dark:text-zinc-800 rounded-md font-medium hover:bg-zinc-700 dark:hover:bg-zinc-300 transition-colors"
     >
-      Install App
+      Installeer App
     </button>
   );
 };
@@ -164,7 +164,7 @@ const Index = () => {
             >
               <Image
                 src={measurementsButton}
-                alt="Measurements"
+                alt="Metingen"
                 className="w-full h-full object-contain"
               />
             </button>
@@ -186,7 +186,7 @@ const Index = () => {
             >
               <Image
                 src={practicalInfoButton}
-                alt="Practical Info"
+                alt="Praktische Informatie"
                 className="w-full h-full object-contain"
               />
             </button>
